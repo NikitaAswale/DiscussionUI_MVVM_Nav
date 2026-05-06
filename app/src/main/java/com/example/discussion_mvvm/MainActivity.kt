@@ -11,6 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.discussion_mvvm.ui.theme.Discussion_MVVMTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,8 +23,26 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Discussion_MVVMTheme {
-                Discussion_UI()
+                NavComponent()
             }
         }
+    }
+}
+
+@Composable
+fun NavComponent(){
+
+    val navController = rememberNavController() // to define the state of the navigation
+
+    NavHost(navController = navController, startDestination = "Screen1")
+    {
+        composable("Screen1") {
+            TheGallery(navController = navController)
+        }
+
+        composable("Screen2") {
+            Discussion_UI(navController = navController)
+        }
+
     }
 }

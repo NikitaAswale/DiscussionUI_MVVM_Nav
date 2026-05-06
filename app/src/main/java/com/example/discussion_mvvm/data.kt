@@ -1,6 +1,6 @@
 package com.example.discussion_mvvm
 
-data class comments(
+data class data(
     val postId: Int,
     val Id : Int,
     val name : String,

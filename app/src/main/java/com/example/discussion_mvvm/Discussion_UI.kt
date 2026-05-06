@@ -2,6 +2,7 @@ package com.example.discussion_mvvm
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,18 +42,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.w3c.dom.Comment
+import androidx.navigation.NavController
 
 @Composable
-fun Discussion_UI(viewModel: CommentViewModel = viewModel()){
+fun Discussion_UI(viewModel: CommentViewModel = viewModel(), navController: NavController){
 
-    val comment by viewModel.comments.collectAsState()
+    val data by viewModel.data.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column()
         {
             Top()
-            Middle(comment)
+            Middle(data, navController)
         }
         Bottom()
     }
@@ -88,7 +90,7 @@ fun Top(){
 }
 
 @Composable
-fun Middle(comment : List<comments>) {
+fun Middle(comment : List<data>, navController: NavController) {
     Column(
         Modifier
             .fillMaxSize()
@@ -102,6 +104,7 @@ fun Middle(comment : List<comments>) {
             ) { com ->
 
                 Card(
+                    modifier = Modifier.fillMaxWidth(),
                     elevation = CardDefaults.cardElevation(1.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFafa))
@@ -116,6 +119,9 @@ fun Middle(comment : List<comments>) {
                             painter = painterResource(R.drawable.ic_launcher_foreground),
                             contentDescription = "",
                             modifier = Modifier.size(50.dp)
+                                .clickable{
+                                    navController.navigate("Screen1")
+                                }
                                 .clip(CircleShape)
                                 .background(Color.Black),
                             colorFilter = ColorFilter.tint(color = Color.White)
@@ -126,7 +132,7 @@ fun Middle(comment : List<comments>) {
                             Modifier
                                 .padding(start = 16.dp),
                             horizontalAlignment = Alignment.Start,
-                            verticalArrangement = Arrangement.SpaceEvenly
+                            verticalArrangement = Arrangement.Center
                         ) {
                             Text(
                                 "${com.name}",
@@ -134,6 +140,8 @@ fun Middle(comment : List<comments>) {
                                 fontWeight = FontWeight.Bold,
                                 color = Color.Black
                             )
+
+                            Spacer(Modifier.height(8.dp))
 
                             Text(
                                 "${com.body}",
@@ -143,8 +151,9 @@ fun Middle(comment : List<comments>) {
                         }
 
                         Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End
+                            Modifier,
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 "${com.email}",
@@ -155,8 +164,12 @@ fun Middle(comment : List<comments>) {
                         }
                     }
                 }
+
+                Spacer(Modifier.height(16.dp))
+
             }
         }
+
     }
 }
 

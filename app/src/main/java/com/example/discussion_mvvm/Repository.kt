@@ -1,13 +1,18 @@
 package com.example.discussion_mvvm
 
-import org.w3c.dom.Comment
-import retrofit2.Retrofit
-
 class Repository {
 
     private val apiService = RetrofitInstance.api
 
-    suspend fun getComments(): List<comments>{
+    suspend fun getData(): List<data>{
+        return try {
+            apiService.getData()
+        }catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    suspend fun getComments(): List<data>{
         return try {
             apiService.getComments()
         }catch (e: Exception) {
