@@ -120,7 +120,7 @@ fun Middle(comment : List<data>, navController: NavController) {
                             contentDescription = "",
                             modifier = Modifier.size(50.dp)
                                 .clickable{
-                                    navController.navigate("Screen1")
+                                    navController.navigate("Screen3")
                                 }
                                 .clip(CircleShape)
                                 .background(Color.Black),

@@ -44,5 +44,9 @@ fun NavComponent(){
             Discussion_UI(navController = navController)
         }
 
+        composable("Screen3"){
+            Profile(navController = navController)
+        }
+
     }
 }
