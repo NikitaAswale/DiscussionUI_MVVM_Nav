@@ -56,7 +56,7 @@ fun Profile(navController: NavController){
             TopPart()
             MiddlePart()
         }
-        //BottomPart()
+        BottomPart()
     }
 }
 
@@ -130,7 +130,11 @@ fun MiddlePart(){
                 Text("ACADEMIC MEMBER",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2196F3)
+                    color = Color(0xFF2196F3),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFFADD8E6))
+                        .padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
                 )
 
                 Spacer(Modifier.height(10.dp))
@@ -141,6 +145,8 @@ fun MiddlePart(){
                     color = Color(0xFF2196F3)
                 )
 
+                Spacer(Modifier.height(10.dp))
+
                 Row(modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly) {
 
@@ -150,7 +156,8 @@ fun MiddlePart(){
                         Text("Follow",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = Color.White,
+                            modifier = Modifier.padding(6.dp)
                         )
                     }
 
@@ -158,10 +165,100 @@ fun MiddlePart(){
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFB6C1))) {
                         Text("Message",
                             fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black,
+                            modifier = Modifier.padding(6.dp)
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Row(modifier = Modifier.fillMaxWidth()
+                    .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Card(elevation = CardDefaults.cardElevation(4.dp)) {
+                        Column(modifier = Modifier
+                            .size(width = 150.dp, height = 120.dp)
+                            .padding(20.dp),
+                            verticalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            Text("COURSES",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Gray
+                            )
+                            Text("24",
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFB7410E)
+                            )
+                        }
+                    }
+                    Card(elevation = CardDefaults.cardElevation(4.dp)) {
+                        Column(modifier = Modifier.
+                        size(width = 150.dp, height = 120.dp)
+                            .padding(20.dp) ,
+                            verticalArrangement = Arrangement.SpaceEvenly
+                            ){
+                            Text("IMPACT",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Gray
+                            )
+                            Text("12.4k",
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFB7410E)
+                            )
+                        }
+                    }
+                }
+
+
+                Row(modifier = Modifier.fillMaxWidth()
+                    .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Card(elevation = CardDefaults.cardElevation(4.dp)) {
+                        Column(modifier = Modifier
+                            .size(width = 150.dp, height = 120.dp).
+                            padding(20.dp),
+                            verticalArrangement = Arrangement.SpaceEvenly
+                            ) {
+                            Text("CURATION",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Gray
+                            )
+                            Text("89",
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFB7410E)
+                            )
+                        }
+                    }
+                    Card(elevation = CardDefaults.cardElevation(4.dp)) {
+                        Column(modifier = Modifier.size(width = 150.dp, height = 120.dp)
+                            .padding(20.dp),
+                            verticalArrangement = Arrangement.SpaceEvenly
+                            ) {
+                            Text("SCHOLARLY RANK",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Gray
+                            )
+                            Text("Top 5%",
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFB7410E)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(Modifier.height(10.dp))
 
                 Text("Intellectual Bio",
                     textAlign = TextAlign.Start,
@@ -405,6 +502,8 @@ fun MiddlePart(){
                     }
                 }
             }
+
+            Spacer(Modifier.height(100.dp))
         }
     }
 }

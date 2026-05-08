@@ -170,9 +170,11 @@ fun Middle_Part(data : List<data>, navController: NavController) {
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Image(
-                        painter = painterResource(id = R.drawable.ic_launcher_background),
+                        painter = painterResource(id = R.drawable.ic_launcher_foreground),
                         contentDescription = "",
-                        modifier = Modifier.size(200.dp).fillMaxWidth()
+                        modifier = Modifier.size(height = 200.dp, width = 600.dp)
+                            .background(color = Color.Black),
+                        colorFilter = ColorFilter.tint(Color.White)
                     )
                 }
                 Row(
