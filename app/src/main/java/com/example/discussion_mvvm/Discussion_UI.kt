@@ -129,7 +129,7 @@ fun Middle(comment : List<data>, navController: NavController) {
                         )
 
                         Column(
-                            Modifier
+                            Modifier.fillMaxWidth()
                                 .padding(start = 16.dp),
                             horizontalAlignment = Alignment.Start,
                             verticalArrangement = Arrangement.Center
@@ -151,7 +151,7 @@ fun Middle(comment : List<data>, navController: NavController) {
                         }
 
                         Row(
-                            Modifier,
+                            Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
