@@ -9,26 +9,25 @@ import kotlinx.coroutines.launch
 class CommentViewModel : ViewModel(){
     private val repository = Repository()
 
-    private val _data = MutableStateFlow<List<data>>(emptyList())
-    val data: StateFlow<List<data>> = _data
+    private val _posts = MutableStateFlow<List<Post>>(emptyList())
+    val posts: StateFlow<List<Post>> = _posts
 
-    private val _comments = MutableStateFlow<List<data>>(emptyList())
-    val comments: StateFlow<List<data>> = _comments
+    private val _comments = MutableStateFlow<List<Comment>>(emptyList())
+    val comments: StateFlow<List<Comment>> = _comments
 
     init {
         fetchData()
-        fetchComments()
     }
 
     fun fetchData() {
         viewModelScope.launch {
-            _data.value = repository.getData()
+            _posts.value = repository.getData()
         }
     }
 
-    fun fetchComments() {
+    fun fetchComments(postId: Int) {
         viewModelScope.launch {
-            _comments.value = repository.getComments()
+            _comments.value = repository.getComments(postId)
         }
     }
 }

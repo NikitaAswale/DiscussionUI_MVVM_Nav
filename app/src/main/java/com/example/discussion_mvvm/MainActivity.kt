@@ -40,8 +40,9 @@ fun NavComponent(){
             TheGallery(navController = navController)
         }
 
-        composable("Screen2") {
-            Discussion_UI(navController = navController)
+        composable("Screen2/{postId}") { backStackEntry ->
+            val postId = backStackEntry.arguments?.getString("postId")?.toIntOrNull() ?: 1
+            Discussion_UI(navController = navController, postId = postId)
         }
 
         composable("Screen3"){

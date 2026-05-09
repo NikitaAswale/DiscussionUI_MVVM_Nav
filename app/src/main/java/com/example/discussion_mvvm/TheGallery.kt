@@ -50,12 +50,12 @@ import androidx.navigation.NavController
 @Composable
 fun TheGallery(viewModel: CommentViewModel = viewModel(), navController: NavController) {
 
-    val data by viewModel.data.collectAsState()
+    val posts by viewModel.posts.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column() {
             Top_part()
-            Middle_Part(data, navController )
+            Middle_Part(posts, navController)
         }
         Bottom_Part()
     }
@@ -92,13 +92,13 @@ fun Top_part(){
 }
 
 @Composable
-fun Middle_Part(data : List<data>, navController: NavController) {
+fun Middle_Part(posts : List<Post>, navController: NavController) {
 
     LazyColumn() {
 
         items(
-            data
-        ) { DATA ->
+            posts
+        ) { post ->
 
             Card(
                 modifier = Modifier.fillMaxWidth()
@@ -127,14 +127,14 @@ fun Middle_Part(data : List<data>, navController: NavController) {
                     ) {
 
                         Text(
-                            "${DATA.name}",
+                            "${post.title}",
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                             color = Color.Black,
                         )
 
                         Text(
-                            "${DATA.email}",
+                            "User ID: ${post.userId}",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Gray
@@ -147,7 +147,7 @@ fun Middle_Part(data : List<data>, navController: NavController) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "${DATA.Id}",
+                            "${post.id}",
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp,
                             color = Color(0xFFFf8C00),
@@ -162,7 +162,7 @@ fun Middle_Part(data : List<data>, navController: NavController) {
                         .padding(10.dp)
                 ) {
                     Text(
-                        "${DATA.body}",
+                        "${post.body}",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.Black
@@ -203,7 +203,7 @@ fun Middle_Part(data : List<data>, navController: NavController) {
                         modifier = Modifier
                             .size(25.dp)
                             .clickable{
-                                navController.navigate("Screen2")
+                                navController.navigate("Screen2/${post.id}")
                             },
                         tint = Color(0XFF3E2723)
                     )
