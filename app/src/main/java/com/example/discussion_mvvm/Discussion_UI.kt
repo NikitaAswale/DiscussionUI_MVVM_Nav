@@ -30,6 +30,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -45,15 +46,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 
 @Composable
-fun Discussion_UI(viewModel: CommentViewModel = viewModel(), navController: NavController){
+fun Discussion_UI(viewModel: CommentViewModel = viewModel(), navController: NavController, postId: Int){
 
-    val data by viewModel.data.collectAsState()
+    val comments by viewModel.comments.collectAsState()
+
+    LaunchedEffect(postId) {
+        viewModel.fetchComments(postId)
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column()
         {
             Top()
-            Middle(data, navController)
+            Middle(comments, navController)
         }
         Bottom()
     }
@@ -90,7 +95,7 @@ fun Top(){
 }
 
 @Composable
-fun Middle(comment : List<data>, navController: NavController) {
+fun Middle(comment : List<Comment>, navController: NavController) {
     Column(
         Modifier
             .fillMaxSize()

@@ -4,7 +4,7 @@ class Repository {
 
     private val apiService = RetrofitInstance.api
 
-    suspend fun getData(): List<data>{
+    suspend fun getData(): List<Post>{
         return try {
             apiService.getData()
         }catch (e: Exception) {
@@ -12,9 +12,9 @@ class Repository {
         }
     }
 
-    suspend fun getComments(): List<data>{
+    suspend fun getComments(postId: Int): List<Comment>{
         return try {
-            apiService.getComments()
+            apiService.getComments(postId)
         }catch (e: Exception) {
             emptyList()
         }
